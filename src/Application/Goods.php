@@ -28,6 +28,14 @@ class Goods
         return $this->result($response);
     }
 
+    public function updateAuditFree($data): array
+    {
+        $response = $this->application->getClient()->post('channels/ec/product/auditfree', [
+            'json' => $data
+        ]);
+        return $this->result($response);
+    }
+
     public function info($productId, $dataType = 1): array
     {
         $response = $this->application->getClient()->post('channels/ec/product/get', [
@@ -52,6 +60,16 @@ class Goods
     public function deListing($productId): array
     {
         $response = $this->application->getClient()->post('channels/ec/product/delisting', [
+            'json' => [
+                'product_id' => $productId
+            ]
+        ]);
+        return $this->result($response);
+    }
+
+    public function cancelAudit($productId): array
+    {
+        $response = $this->application->getClient()->post('channels/ec/product/audit/cancel', [
             'json' => [
                 'product_id' => $productId
             ]

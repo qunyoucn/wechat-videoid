@@ -59,4 +59,21 @@ class Category
         ]);
         return $this->result($result);
     }
+
+    /**
+     * 获取店铺的类目权限列表
+     */
+    public function getCategoryRelationList(bool $isFilterStatus = true, int $status = 1): array
+    {
+        $json = [
+            'is_filter_status' => $isFilterStatus,
+        ];
+        if ($isFilterStatus) {
+            $json['status'] = $status;
+        }
+        $result = $this->application->getClient()->post('shop/ec/category/get_category_relation_list', [
+            'json' => $json
+        ]);
+        return $this->result($result);
+    }
 }
